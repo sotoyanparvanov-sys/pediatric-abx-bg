@@ -42,7 +42,10 @@ cd site && python3 -m http.server 8000
 
 ## Хостинг
 
-Сайтът е изцяло статичен (папка `site/`) и може да се публикува във всеки статичен хостинг (GitHub Pages, Cloudflare Pages, Netlify, вътрешен сървър на болницата). Не е публикуван: решението за публичен достъп е на автора.
+Публикува се автоматично в GitHub Pages при всеки push в `main` (`.github/workflows/deploy-pages.yml`), само ако данните съответстват на master таблиците:
+https://sotoyanparvanov-sys.github.io/pediatric-abx-bg/
+
+Еднократна настройка в GitHub: Settings → General → Change visibility → Public; Settings → Pages → Source: **GitHub Actions**. Сайтът не се индексира от търсачки (`robots.txt`, `noindex`).
 
 ## Шрифтове
 
