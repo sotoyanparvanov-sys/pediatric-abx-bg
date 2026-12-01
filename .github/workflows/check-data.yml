@@ -1,0 +1,25 @@
+name: Проверка на данните
+on:
+  push:
+  pull_request:
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5
+      - name: Експорт от master таблиците (спира при грешка в ID/колони)
+        run: python3 tools/export_data.py --out /tmp/app.json
+      - name: site/data/app.json съответства на master таблиците
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          a = json.load(open("/tmp/app.json"))["meta"]["version"]
+          b = json.load(open("site/data/app.json"))["meta"]["version"]
+          if a != b:
+              sys.exit(f"site/data/app.json е остарял ({b}) спрямо master ({a}): пуснете python3 tools/export_data.py")
+          print("OK", a)
+          PY

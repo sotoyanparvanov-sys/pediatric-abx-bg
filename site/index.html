@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Антибиотици при деца</title>
+<meta name="description" content="Справочник за емпирична антибиотична терапия при деца – синдромни карти и лекарствени дози от master таблиците.">
+<meta name="theme-color" content="#0b4f8a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1217" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Джобна карта за антибиотици: бяло поле, пруско синьо за структура, кармин за предупреждения, охра за опционалния калкулатор.
+   Literata – заглавия; IBM Plex Sans – текст и числа. Една колона ≤720px, долна лента с раздели. Шрифтовете са локални (без външни заявки). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#525a68,#a3acbb);--rule:light-dark(#d9dde4,#2a303b);--soft:light-dark(#f2f5f9,#171b23);--pr:light-dark(#0b4f8a,#79b0e6);--prs:light-dark(#e6eef7,#16273a);--on:light-dark(#ffffff,#0f1217);--car:light-dark(#c1121f,#ff7b7b);--cars:light-dark(#fcebec,#2c1517);--och:light-dark(#8a5a00,#e0b252);--ochs:light-dark(#fff7e6,#241d0e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;margin:0;overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--pr);color:var(--on);padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:16px}
+header.top h1{font:700 clamp(24px,6vw,32px)/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:0;overflow-wrap:anywhere}
+header.top p{margin:6px 0 0;font-size:14px;opacity:.9}
+header.top a{color:inherit}
+.back{display:inline-block;color:inherit;text-decoration:none;font-size:15px;margin-bottom:6px;opacity:.9;min-height:32px}
+h2{font:700 21px/1.2 Literata,Georgia,serif;letter-spacing:-.01em;margin:26px 0 10px;overflow-wrap:anywhere}
+a{color:var(--pr)}
+.disc{border-left:4px solid var(--car);background:var(--cars);padding:10px 12px;font-size:14px;margin:16px 0}
+.disc b{color:var(--car)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.list a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:56px}
+.list a:hover{background:var(--soft)}
+.list .n{font-weight:600}
+.list .s{font-size:14px;color:var(--mute)}
+.list .ar{color:var(--pr);font-size:22px;flex:none}
+.grp{font:700 17px/1.2 Literata,Georgia,serif;color:var(--pr);margin:24px 0 6px;scroll-margin-top:12px}
+.gidx{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.gidx a{font-size:13.5px;border:1px solid var(--rule);border-radius:14px;padding:4px 10px;text-decoration:none;color:var(--ink);background:var(--soft)}
+.mod{margin:18px 0}
+.mod .lab{font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.mod .lab small{font-weight:400;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--pr);background:var(--bg);color:var(--pr);border-radius:22px;padding:9px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--pr);color:var(--on)}
+.chip.out{border-style:dashed;color:var(--mute);border-color:var(--mute)}
+.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--och);outline-offset:2px}
+.def{font-size:14px;color:var(--mute);margin-top:6px}
+.calc{border:2px dashed var(--och);background:var(--ochs);padding:12px;margin:22px 0;border-radius:6px}
+.calc .t{font-weight:600;color:var(--och)}
+.calc label{display:flex;align-items:center;gap:10px;margin-top:8px}
+.calc input[type=number]{font:inherit;font-size:16px;width:7.5em;padding:8px 10px;border:1.5px solid var(--och);border-radius:4px;background:var(--bg);color:var(--ink)}
+.calc p{margin:6px 0 0;font-size:14px}
+.sticky{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:10px 0;border-top:1px solid var(--rule)}
+.btn{font:inherit;font-weight:600;font-size:17px;width:100%;min-height:52px;border:0;border-radius:8px;background:var(--pr);color:var(--on);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sum a{font-size:13px;background:color-mix(in srgb,var(--on) 18%,transparent);color:inherit;border-radius:12px;padding:3px 10px;text-decoration:none}
+.flag{border-left:4px solid var(--car);background:var(--cars);padding:10px 12px;margin:16px 0}
+.flag .h{font-weight:700;color:var(--car);font-size:14px;margin-bottom:2px}
+.line{margin-top:24px}
+.line>.lh,summary.lh{font:700 19px/1.2 Literata,Georgia,serif;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:4px;color:var(--ink)}
+.reg{border-bottom:1px solid var(--rule);padding:12px 0}
+.reg .cond{font-size:14px;color:var(--mute);margin-bottom:6px}
+.reg .tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--on);background:var(--car);border-radius:10px;padding:1px 8px;margin-right:6px}
+.plus{color:var(--mute);font-weight:600;margin:4px 0}
+.drug .nm{font-weight:700;font-size:17px}
+.drug .nm span{font-weight:400;color:var(--mute);font-size:14px}
+.dose{font-size:18px;font-weight:600;margin:2px 0}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:14.5px;margin-top:4px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.op{overflow-wrap:anywhere}
+td{overflow-wrap:break-word}
+td a{white-space:nowrap}
+.warn{color:var(--car);font-size:14.5px;margin-top:6px}
+.cres{border:2px dashed var(--och);background:var(--ochs);border-radius:6px;padding:6px 10px;margin-top:8px;font-size:14.5px}
+.cres b{color:var(--och)}
+details{margin-top:6px}
+summary{cursor:pointer;color:var(--pr);font-size:14.5px;min-height:32px;padding-top:4px}
+.bands{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.sec p{margin:4px 0 10px}
+.sec .k{font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+.empty{border:1.5px solid var(--car);padding:12px;border-radius:6px;margin:14px 0;font-weight:500}
+.op{border-bottom:1px solid var(--rule);padding:8px 0;font-size:15px;scroll-margin-top:12px}
+.search{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1.5px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);margin:14px 0 6px}
+.row{border:1px solid var(--rule);border-radius:6px;padding:12px;margin:12px 0}
+.row .kv{grid-template-columns:minmax(7em,34%) minmax(0,1fr)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--rule);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav.tabs a{flex:1;max-width:240px;text-align:center;padding:10px 4px 12px;text-decoration:none;color:var(--mute);font-size:14px;font-weight:500;min-height:56px}
+nav.tabs a[aria-current=page]{color:var(--pr);box-shadow:inset 0 3px 0 var(--pr)}
+.foot{font-size:13px;color:var(--mute);margin:30px 0 10px;border-top:1px solid var(--rule);padding-top:10px}
+.err{padding:20px;color:var(--car)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-size:14px;z-index:6;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px)}
+.toast button{font:inherit;font-weight:600;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;min-height:32px}
+@media(max-width:600px){.row .kv{grid-template-columns:minmax(0,1fr)}.row .kv dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="wrap err" id="boot">Зареждане на данните…</div></div>
+<nav class="tabs" id="tabs" aria-label="Раздели">
+  <a href="#" data-t="home">Синдроми</a>
+  <a href="#drugs" data-t="drugs">Лекарства</a>
+  <a href="#ref" data-t="ref">Справка</a>
+</nav>
+
+<script>
+{
+/* Приложението не съдържа клинично съдържание: всичко идва от data/app.json,
+   генериран от tools/export_data.py от master таблиците. Тук са само логиката
+   на филтриране (Правила 1–7 от лист „Модификатори“) и текстовете на интерфейса. */
+const DATA_URL = 'data/app.json';
+let D = null;
+const S = {};            // избрани модификатори по SYN ID – само в паметта, нищо не се записва
+const app = document.getElementById('app');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALL = 'всички', INHERIT = 'като схемата';
+const MODS = [['setting','Обстановка'],['severity','Тежест'],['allergy','Алергия към β-лактам'],['mdr','MDR риск']];
+const CONSULT = 'консултация с инфекционист';
+
+/* ---------- помощни ---------- */
+const fmtD = d => d % 365 === 0 && d ? (d/365) + ' г.' : d % 30 === 0 && d ? (d/30) + ' мес.' : d % 7 === 0 && d ? (d/7) + ' седм.' : d + ' дни';
+const bandLabel = b => b.from === 0 ? '≤' + b.to + ' дни' : b.to == null ? (b.from === 29 ? '>28 дни' : '≥' + fmtD(b.from)) : (b.from === 29 ? '29 дни' : fmtD(b.from)) + ' – <' + fmtD(b.to + 1);
+const inRange = (d, from, to) => (from == null || d >= from) && (to == null || d <= to);
+const synTitle = s => s.name + (s.variant ? ' – ' + s.variant : '');
+const synById = id => D.syndromes.find(s => s.id === id);
+const linkify = t => esc(t).replace(/\b(SYN\d{2}|OP\d{2}|[RUCSND]\d{2,3})\b/g, m =>
+  m.startsWith('SYN') ? (synById(m) ? `<a href="#c-${m}">${m}</a>` : m)
+  : m.startsWith('OP') ? (D.principles[m] ? `<a href="#op-${m}">${m}</a>` : m)
+  : (D.drugs[m] ? `<a href="#r-${m}">${m}</a>` : m));
+const isNeo = s => s.ageTo != null && s.ageTo <= 28;
+const schOf = id => D.schemes.filter(x => x.syn === id);
+const hasDrugs = id => schOf(id).some(x => x.drugs.length);
+const lineOrder = () => { const r = D.rules.find(r => r.name === 'Линия'); return r ? r.value.split('/').map(x => x.trim()) : []; };
+const enumVals = name => (D.modifiers[name] || []).map(v => v.value);
+const enumDef = (name, val) => ((D.modifiers[name] || []).find(v => v.value === val) || {}).definition;
+const groupId = g => 'g' + [...new Set(D.syndromes.map(s => s.group))].indexOf(g);
+const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+/* ---------- модификатори ---------- */
+function modsFor(syn) {
+  const sch = schOf(syn.id);
+  return MODS.filter(([k]) => sch.some(x => (x[k] || [ALL]).some(v => v !== ALL && v !== INHERIT)));
+}
+// Въпроси има, ако картата е педиатрична, с антибиотик и има >1 възрастова лента или модификатор
+const asks = syn => !isNeo(syn) && hasDrugs(syn.id) && (syn.ageBands.length > 1 || modsFor(syn).length > 0);
+function defaultFor(syn, key, label) {
+  if (key === 'allergy') return enumVals(label)[0];          // „няма“ – първата стойност в листа
+  if (key === 'mdr') return [];
+  const firsts = schOf(syn.id).filter(x => x.line === 'първа линия');
+  let best = null, n = -1;
+  for (const v of enumVals(label)) {
+    const c = firsts.filter(x => (x[key] || [ALL]).some(y => y === ALL || y === v)).length;
+    if (c > n) { n = c; best = v; }
+  }
+  return best;
+}
+function state(syn) {
+  if (!S[syn.id]) {
+    const st = { age: syn.ageBands.length === 1 ? syn.ageBands[0] : null, weight: null, calc: false };
+    for (const [k, l] of modsFor(syn)) st[k] = defaultFor(syn, k, l);
+    S[syn.id] = st;
+  }
+  return S[syn.id];
+}
+
+/* ---------- филтриране (Правила 1–5 от листа „Модификатори“) ---------- */
+function pickVariants(comp, age) {
+  return comp.map(id => D.drugs[id]).filter(d => d && (age == null || inRange(age, d.ageFrom, d.ageTo)));
+}
+function evaluate(syn, st) {
+  const age = isNeo(syn) ? null : (st.age ? st.age.from : null);
+  const all = schOf(syn.id), shown = new Map(), hiddenAge = [];
+  const matches = (x, k) => { const v = x[k] || [ALL]; if (v.includes(ALL) || v.includes(INHERIT)) return true; return st[k] == null || v.includes(st[k]); };
+  for (const x of all) {
+    if (age != null && !inRange(age, x.ageFrom ?? syn.ageFrom, x.ageTo ?? syn.ageTo)) continue;
+    if (!['setting','severity','allergy'].every(k => matches(x, k))) continue;
+    const mdr = x.mdr || [ALL];
+    const mdrHit = mdr.includes(ALL) ? false : (st.mdr || []).some(m => mdr.includes(m));
+    if (!mdr.includes(ALL) && !mdrHit && x.line !== 'добавка') continue;
+    const comps = x.drugs.map(c => pickVariants(c, age));
+    if (comps.some(c => !c.length)) { hiddenAge.push(x); continue; }
+    shown.set(x.id, { x, comps, mdrHit });
+  }
+  // Правило 5: добавката наследява видимостта на родителската схема
+  for (const [id, r] of [...shown]) {
+    if (r.x.line === 'добавка' && r.x.parents && r.x.parents.length && !r.x.parents.some(p => shown.has(p))) shown.delete(id);
+  }
+  return { shown: [...shown.values()], hiddenAge };
+}
+
+/* ---------- справочно изчисление по тегло (EU MDR: опционално, ясно обозначено) ---------- */
+const num = s => parseFloat(String(s).replace(',', '.'));
+function toMg(s) { const m = /^\s*(\d+(?:[.,]\d+)?)\s*(mg|g)\b/.exec(s || ''); return m ? num(m[1]) * (m[2] === 'g' ? 1000 : 1) : null; }
+const r1 = v => v >= 20 ? Math.round(v).toLocaleString('bg-BG') : (Math.round(v * 10) / 10).toLocaleString('bg-BG');
+function calc(d, w) {
+  const m = /(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?\s*mg\/kg\/(доза|ден)(?:\s*\(([a-z][a-z /]*)\))?/i.exec(d.dose || '');
+  if (!m) return `<div class="cres"><b>Справочно изчисление:</b> не е възможно – дозата в таблицата не е във формат mg/kg.</div>`;
+  const lo = num(m[1]) * w, hi = (m[2] ? num(m[2]) : num(m[1])) * w, per = m[3], comp = m[4] ? ' ' + m[4] : '';
+  const q24 = /^на 24 h/.test(d.interval || '');
+  const perDose = per === 'доза' || q24;
+  const cap = perDose ? toMg(d.maxSingle) : (/при тегло/.test(d.maxDaily || '') ? null : toMg(d.maxDaily));
+  const cl = v => cap != null && v > cap ? cap : v;
+  const capped = cap != null && hi > cap;
+  const rng = r1(cl(lo)) === r1(cl(hi)) ? r1(cl(lo)) : r1(cl(lo)) + '–' + r1(cl(hi));
+  const extra = /\(до /.test(d.dose) ? ' Стойността в скоби (горна граница) не е изчислена.' : '';
+  return `<div class="cres"><b>Справочно изчисление (${esc(String(w).replace('.', ','))} kg):</b> ${rng} mg${esc(comp)}/${perDose ? 'доза' : 'ден'}${capped ? ` – ограничено до макс. ${esc(perDose ? d.maxSingle : d.maxDaily)}` : ''}. Без закръгляне до лекарствена форма; проверете спрямо таблицата.${extra}</div>`;
+}
+
+/* ---------- изглед на лекарство в схема ---------- */
+function drugBlock(d, st, syn, scheme) {
+  const L = D.labels.drug;
+  const dur = scheme.duration ? scheme.duration + (/^по картата/.test(scheme.duration) ? '' : ' (по схемата)') : d.duration;
+  const bands = d.refs.filter(id => D.drugs[id]);
+  let h = `<div class="drug"><div class="nm">${esc(d.inn)} <span>${esc(d.route)} · ${esc(d.id)}</span></div>`;
+  h += `<div class="dose">${esc(d.dose)}</div><dl class="kv">`;
+  h += `<dt>${esc(L.interval)}</dt><dd>${linkify(d.interval)}</dd>`;
+  h += `<dt>${esc(L.maxSingle)}</dt><dd>${esc(d.maxSingle)}</dd>`;
+  h += `<dt>${esc(L.maxDaily)}</dt><dd>${esc(d.maxDaily)}</dd>`;
+  h += `<dt>${esc(L.duration)}</dt><dd>${esc(dur)}</dd></dl>`;
+  if (bands.length) {
+    h += `<div class="bands"><table><thead><tr><th>${esc(L.ageBand)}</th><th>${esc(L.dose)}</th><th>${esc(L.interval)}</th><th>ID</th></tr></thead><tbody>` +
+      bands.map(id => { const b = D.drugs[id]; return `<tr><td>${esc(b.ageBand)}</td><td>${esc(b.dose)}</td><td>${esc(b.interval)}</td><td><a href="#r-${b.id}">${b.id}</a></td></tr>`; }).join('') + `</tbody></table></div>`;
+  }
+  if (d.cautions && d.cautions !== '—') h += `<div class="warn">⚠ ${linkify(d.cautions)}</div>`;
+  if (st.calc && st.weight && !isNeo(syn)) h += calc(d, st.weight);
+  h += `<details><summary>Бъбречна корекция, TDM, източник, бележка</summary><dl class="kv">` +
+    ['indication','ageBand','renal','tdm','source','note','reviewed'].map(k => `<dt>${esc(L[k])}</dt><dd>${linkify(d[k] ?? '—')}</dd>`).join('') +
+    `<dt>Файл</dt><dd>${esc(d.file)}</dd></dl></details></div>`;
+  return h;
+}
+function regimen(r, st, syn, byId) {
+  const x = r.x;
+  let h = `<div class="reg">`;
+  if (r.mdrHit) h += `<span class="tag">по MDR риск: ${esc(x.mdr.join(', '))}</span>`;
+  if (x.line === 'добавка' && x.parents) {
+    const p = x.parents.filter(id => byId.has(id)).map(id => byId.get(id).x.drugInn).filter(Boolean);
+    h += `<div class="cond">Добавя се към: ${esc([...new Set(p)].join('; '))}</div>`;
+  }
+  if (x.condition) h += `<div class="cond">${linkify(x.condition)}</div>`;
+  if (!x.drugs.length) h += `<div class="dose">${x.line === 'без антибиотик' ? 'Без антибиотик' : esc(x.drugInn && x.drugInn !== '—' ? x.drugInn : '')}</div>`;
+  h += r.comps.map(c => c.map(d => drugBlock(d, st, syn, x)).join('<div class="plus">или (по възраст)</div>')).join('<div class="plus">+</div>');
+  h += `<div class="note">${esc(x.id)} · ${esc(x.source)}${x.note ? ' · ' + linkify(x.note) : ''}</div></div>`;
+  return h;
+}
+
+/* ---------- екрани ---------- */
+function shell(title, sub, back, body, tab, keepScroll) {
+  document.querySelectorAll('#tabs a').forEach(a => { if (a.dataset.t === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  app.innerHTML = `<header class="top"><div class="wrap">${back ? `<a class="back" href="${back}">← Назад</a>` : ''}<h1>${esc(title)}</h1>${sub || ''}</div></header><main class="wrap">${body}${footer()}</main>`;
+  document.title = title + ' · Антибиотици при деца';
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+function footer() {
+  return `<div class="foot">Съдържанието се чете от master таблиците (данни ${esc(D.meta.version)}, генерирани ${esc(D.meta.generated)}). ${navigator.onLine ? '' : '<b>Без връзка – показва се запазеното копие.</b> '}Не се съхраняват данни за пациенти. <a href="#ref">Източници</a></div>`;
+}
+const DISC = `<div class="disc"><b>Справочен инструмент.</b> За медицински специалисти; не замества клиничната преценка, локалния протокол и КХП. Изчислението на доза по тегло е по избор и е само справочно помагало.</div>`;
+const synHref = s => (asks(s) ? '#s-' : '#c-') + s.id;
+
+function home(q, keep) {
+  const f = norm(q || '').trim();
+  const syns = D.syndromes.filter(s => !f || norm(s.group + ' ' + synTitle(s)).includes(f));
+  const groups = [...new Set(syns.map(s => s.group))];
+  const idx = f ? '' : `<nav class="gidx" aria-label="Групи">${groups.map(g => `<a href="#${groupId(g)}">${esc(g)}</a>`).join('')}</nav>`;
+  const body = DISC + `<input class="search" id="q" type="search" placeholder="Търсене на синдром" value="${esc(q || '')}" autocomplete="off" aria-label="Търсене на синдром">` + idx +
+    (groups.length ? '' : '<p class="note">Няма съвпадение.</p>') +
+    groups.map(g => `<div class="grp" id="${groupId(g)}">${esc(g)}</div><ul class="list">` + syns.filter(s => s.group === g).map(s =>
+    `<li><a href="${synHref(s)}"><div><div class="n">${esc(synTitle(s))}</div><div class="s">${esc(s.ageLabel)}${hasDrugs(s.id) ? '' : ' · без антибиотик'}</div></div><span class="ar">›</span></a></li>`).join('') + `</ul>`).join('');
+  shell('Антибиотици при деца', `<p>Емпирична терапия по синдром · ${D.meta.counts.syndromes} карти</p>`, null, body, 'home', keep);
+  const qi = app.querySelector('#q');
+  qi.oninput = () => { const p = qi.selectionStart; home(qi.value, true); const n = app.querySelector('#q'); n.focus(); n.setSelectionRange(p, p); };
+}
+
+// Възраст извън обхвата на картата → свързана карта (или карта със същото име), която я покрива
+function outsideChips(syn) {
+  const out = [];
+  const cands = [...(syn.related || []), ...D.syndromes.filter(s => s.name === syn.name).map(s => s.id)].map(synById).filter(s => s && s.id !== syn.id);
+  const regions = [];
+  if ((syn.ageFrom || 0) > 0) regions.push({ from: 0, to: syn.ageFrom - 1 });
+  if (syn.ageTo != null) regions.push({ from: syn.ageTo + 1, to: null });
+  for (const r of regions) {
+    const alt = cands.find(s => inRange(r.from, s.ageFrom, s.ageTo));
+    const neoGroup = r.from === 0 ? D.syndromes.find(isNeo) : null;
+    if (alt) out.push(`<a class="chip out" href="${synHref(alt)}">${esc(bandLabel(r))} → ${esc(synTitle(alt))}</a>`);
+    else if (neoGroup) out.push(`<a class="chip out" href="#${groupId(neoGroup.group)}">${esc(bandLabel(r))} → ${esc(neoGroup.group)}</a>`);
+  }
+  return out.join('');
+}
+
+function modsScreen(syn) {
+  if (!asks(syn) && (isNeo(syn) || !hasDrugs(syn.id))) return card(syn);   // Правило 6 / карти без антибиотик
+  const st = state(syn);
+  let body = `<div class="mod"><div class="lab">Възраст <small>${syn.ageBands.length > 1 ? 'задължително' : ''}</small></div><div class="chips">` +
+    syn.ageBands.map((b, i) => `<button class="chip" data-age="${i}" aria-pressed="${!!st.age && st.age.from === b.from}">${esc(bandLabel(b))}</button>`).join('') +
+    outsideChips(syn) + `</div></div>`;
+  for (const [k, l] of modsFor(syn)) {
+    const multi = k === 'mdr';
+    const vals = enumVals(l);
+    const sel = st[k];
+    body += `<div class="mod"><div class="lab">${esc(l)} <small>${multi ? 'по избор, няколко' : ''}</small></div><div class="chips">` +
+      vals.map(v => `<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-pressed="${multi ? sel.includes(v) : sel === v}">${esc(v)}</button>`).join('') +
+      `</div><div class="def">${multi ? (sel.length ? sel.map(v => esc(v) + ': ' + esc(enumDef(l, v))).join('<br>') : 'Без избран MDR риск.') : esc(enumDef(l, sel))}</div></div>`;
+  }
+  body += `<div class="calc"><div class="t">Калкулатор на доза по тегло – по избор</div>
+    <p>Справочно помагало, не предписание. Изчислява mg от mg/kg в таблицата и ограничава до максимума. Статусът по EU MDR предстои да се провери.</p>
+    <label><input type="checkbox" id="calcOn" ${st.calc ? 'checked' : ''}> Покажи изчисление</label>
+    <label ${st.calc ? '' : 'hidden'} id="wl">Тегло <input type="number" id="wt" inputmode="decimal" min="0.3" max="200" step="0.1" value="${st.weight ?? ''}"> kg</label></div>`;
+  body += `<div class="sticky"><button class="btn" id="go" ${st.age ? '' : 'disabled'}>${st.age ? 'Покажи препоръка' : 'Изберете възраст'}</button></div>`;
+  shell(synTitle(syn), `<p>${esc(syn.ageLabel)} · ${esc(syn.group)}</p>`, '#' + groupId(syn.group), DISC + body, 'home');
+  const rerender = () => { const y = window.scrollY; modsScreen(syn); window.scrollTo(0, y); };
+  app.querySelectorAll('[data-age]').forEach(b => b.onclick = () => { st.age = syn.ageBands[+b.dataset.age]; rerender(); });
+  app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, v = b.dataset.v;
+    if (k === 'mdr') st.mdr = st.mdr.includes(v) ? st.mdr.filter(x => x !== v) : [...st.mdr, v]; else st[k] = v;
+    rerender();
+  });
+  const on = app.querySelector('#calcOn'), wt = app.querySelector('#wt');
+  on.onchange = () => { st.calc = on.checked; app.querySelector('#wl').hidden = !on.checked; if (on.checked) wt.focus(); };
+  wt.oninput = () => { const v = num(wt.value); st.weight = v > 0 && v <= 200 ? v : null; };
+  app.querySelector('#go').onclick = () => { if (st.age) location.hash = 'c-' + syn.id; };
+}
+
+function card(syn) {
+  const st = state(syn), neo = isNeo(syn), drugs = hasDrugs(syn.id);
+  if (drugs && !neo && !st.age) { location.replace('#s-' + syn.id); return; }
+  const { shown, hiddenAge } = evaluate(syn, st);
+  const byId = new Map(shown.map(r => [r.x.id, r]));
+  const L = D.labels.syndrome;
+  // обобщение на модификаторите – всеки връща към екрана с въпросите
+  let sum = '';
+  if (drugs && !neo) {
+    const bits = [bandLabel(st.age)].concat(modsFor(syn).map(([k]) => k === 'mdr' ? (st.mdr.length ? 'MDR: ' + st.mdr.join(', ') : 'без MDR риск') : (k === 'allergy' ? 'алергия: ' + st[k] : st[k])));
+    if (st.calc && st.weight) bits.push(String(st.weight).replace('.', ',') + ' kg');
+    sum = `<div class="sum">` + bits.map(b => `<a href="#s-${syn.id}">${esc(b)}</a>`).join('') + `<a href="#s-${syn.id}">Промени${asks(syn) ? '' : ' / калкулатор'}</a></div>`;
+  }
+  let body = '';
+  if (syn.redFlags && syn.redFlags !== '—') body += `<div class="flag"><div class="h">${esc(L.redFlags)}</div>${linkify(syn.redFlags)}</div>`;
+  if (neo) body += `<p class="note">Неонатална карта: без въпроси за алергия и тегло; показват се всички ленти по ГВ/ПНВ/ПМВ (правило 6).</p>`;
+  const order = lineOrder();
+  const lines = [...new Set(shown.map(r => r.x.line))].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const firstAvail = shown.some(r => r.x.line === 'първа линия' || r.x.line === 'алтернатива');
+  const synHasFirst = schOf(syn.id).some(x => x.line === 'първа линия' || x.line === 'алтернатива');
+  if (synHasFirst && !firstAvail) {
+    body += `<div class="empty">${st.allergy && st.allergy !== enumVals('Алергия към β-лактам')[0]
+      ? `Източниците не дават схема при този вид алергия – ${CONSULT}.`
+      : `Източниците не дават схема за тази комбинация от модификатори – ${CONSULT}.`}</div>`;
+  }
+  const unmatched = (st.mdr || []).filter(m => !shown.some(r => r.mdrHit && r.x.mdr.includes(m)));
+  if (unmatched.length) body += `<div class="empty">Картата няма специфична схема за: ${esc(unmatched.join(', '))}. Показани са общите схеми – ${CONSULT} / насочена терапия по антибиограмата.</div>`;
+  for (const ln of lines) {
+    const rs = shown.filter(r => r.x.line === ln).sort((a, b) => b.mdrHit - a.mdrHit);
+    const title = esc(ln[0].toUpperCase() + ln.slice(1)), inner = rs.map(r => regimen(r, st, syn, byId)).join('');
+    body += ln === 'перорално продължение' || ln === 'насочена терапия'
+      ? `<section class="line"><details><summary class="lh">${title} (${rs.length} ${rs.length === 1 ? 'опция' : 'опции'})</summary>${inner}</details></section>`
+      : `<section class="line"><div class="lh">${title}</div>${inner}</section>`;
+  }
+  if (hiddenAge.length) body += `<p class="note">Не са показани поради възрастта (няма доза за избраната възраст): ` +
+    hiddenAge.map(x => esc(x.drugInn) + ' (' + esc(x.id) + ')').join('; ') + `.</p>`;
+  const fld = k => syn[k] && syn[k] !== '—' ? `<p><span class="k">${esc(L[k])}:</span> ${linkify(syn[k])}</p>` : '';
+  body += `<h2>Курс и проследяване</h2><div class="sec">${['duration','ivpo','deescalation','sourceControl'].map(fld).join('')}</div>`;
+  body += `<h2>Карта</h2><div class="sec">${['definition','pathogens','sampling'].map(fld).join('')}</div>`;
+  const ops = (syn.principles || []).map(id => D.principles[id]).filter(Boolean);
+  if (ops.length) body += `<details><summary>${esc(L.principles)} (${ops.length})</summary>` + ops.map(o => `<div class="op"><b>${esc(o.id)} · ${esc(o.topic)}.</b> ${linkify(o.text)} <span class="note">(${esc(o.source)})</span></div>`).join('') + `</details>`;
+  const rel = (syn.related || []).map(synById).filter(Boolean).map(s => `<a href="${synHref(s)}">${esc(synTitle(s))}</a>`);
+  if (rel.length) body += `<p><span class="k">${esc(L.related)}:</span> ${rel.join('; ')}</p>`;
+  body += `<p class="note">${esc(syn.id)} · ${esc(L.source)}: ${esc(syn.source)}${syn.note ? ' · ' + linkify(syn.note) : ''} · ${esc(L.reviewed)}: ${esc(syn.reviewed)}</p>`;
+  shell(synTitle(syn), `<p>${esc(syn.ageLabel)} · ${esc(syn.group)}</p>` + sum, asks(syn) ? '#s-' + syn.id : '#' + groupId(syn.group), body + DISC, 'home');
+}
+
+/* ---------- справочник за лекарства ---------- */
+function rowFull(d) {
+  const L = D.labels.drug;
+  return `<div class="row" id="row-${esc(d.id)}"><dl class="kv">` + Object.keys(L).filter(k => k !== 'id' && k !== 'inn').map(k => `<dt>${esc(L[k])}</dt><dd>${linkify(d[k] ?? '—')}</dd>`).join('') + `<dt>Файл</dt><dd>${esc(d.file)}</dd></dl></div>`;
+}
+function drugs(q, keep) {
+  const all = Object.values(D.drugs);
+  const inns = [...new Set(all.map(d => d.inn))].sort((a, b) => a.localeCompare(b));
+  const f = norm(q || '').trim();
+  const list = inns.filter(n => !f || norm(n).includes(f) || all.some(d => d.inn === n && norm(d.indication).includes(f))).map(n => {
+    const rows = all.filter(d => d.inn === n);
+    return `<li><a href="#d-${rows[0].id}"><div><div class="n">${esc(n)}</div><div class="s">${rows.length} ред${rows.length === 1 ? '' : 'а'} · ${esc([...new Set(rows.map(r => r.route))].join(', '))}</div></div><span class="ar">›</span></a></li>`;
+  }).join('');
+  shell('Лекарства', `<p>${inns.length} лекарства · ${all.length} лекарствени реда от шестте master файла</p>`, null,
+    DISC + `<input class="search" id="q" type="search" placeholder="Търсене по INN или показание" value="${esc(q || '')}" autocomplete="off" aria-label="Търсене на лекарство"><ul class="list">${list || '<li class="note">Няма съвпадение.</li>'}</ul>`, 'drugs', keep);
+  const qi = app.querySelector('#q');
+  qi.oninput = () => { const p = qi.selectionStart; drugs(qi.value, true); const n = app.querySelector('#q'); n.focus(); n.setSelectionRange(p, p); };
+}
+function drugDetail(id, only) {
+  const d0 = D.drugs[id]; if (!d0) return home();
+  const rows = only ? [d0] : Object.values(D.drugs).filter(d => d.inn === d0.inn);
+  const used = d => (d.usedIn || []).map(synById).filter(Boolean).map(s => `<a href="${synHref(s)}">${esc(synTitle(s))}</a>`);
+  shell(d0.inn, `<p>${only ? 'Ред ' + esc(id) + ' · <a href="#d-' + esc(id) + '">всички редове за ' + esc(d0.inn) + '</a>' : rows.length + ' лекарствени реда'}</p>`, only ? null : '#drugs',
+    DISC + rows.map(d => { const u = used(d); return `<h2>${esc(d.id)} · ${esc(d.ageBand)} · ${esc(d.route)}</h2>${u.length ? `<p class="note">Използван в: ${u.join('; ')}</p>` : ''}` + rowFull(d); }).join(''), 'drugs');
+}
+
+/* ---------- справка: общи принципи, правила, източници ---------- */
+function reference(anchor) {
+  let body = DISC + `<nav class="gidx"><a href="#ref-op">Общи принципи</a><a href="#ref-rules">Правила на приложението</a><a href="#ref-src">Източници</a><a href="#ref-files">Файлове</a></nav>`;
+  body += `<h2 id="ref-op">Общи принципи</h2>` + Object.values(D.principles).map(o => `<div class="op" id="op-${esc(o.id)}"><b>${esc(o.id)} · ${esc(o.topic)}.</b> ${linkify(o.text)} <span class="note">(${esc(o.source)})</span></div>`).join('');
+  body += `<h2 id="ref-rules">Правила на приложението</h2>` + D.rules.map(r => `<div class="op"><b>${esc(r.name)}${r.value ? ': ' + esc(r.value) : ''}.</b> ${esc(r.definition)}</div>`).join('') +
+    Object.entries(D.modifiers).map(([n, vs]) => `<div class="op"><b>${esc(n)}:</b> ${vs.map(v => `<i>${esc(v.value)}</i> – ${esc(v.definition)}`).join('; ')}</div>`).join('');
+  body += `<h2 id="ref-src">Източници и бележки</h2>`;
+  for (const f of [...new Set(D.sources.map(s => s.file))]) body += `<details><summary>${esc(f)}</summary>` + D.sources.filter(s => s.file === f).map(s => `<div class="op"><b>${esc(s.key)}.</b> ${linkify(s.text)}</div>`).join('') + `</details>`;
+  body += `<h2 id="ref-files">Файлове, от които е генерирано съдържанието</h2><div class="bands"><table><thead><tr><th>Файл</th><th>Променен</th><th>SHA-256</th></tr></thead><tbody>` +
+    D.meta.files.map(f => `<tr><td>${esc(f.file)}</td><td>${esc(f.modified)}</td><td>${esc(f.sha256_12)}</td></tr>`).join('') + `</tbody></table></div>`;
+  shell('Справка', `<p>Общи принципи, правила и източници от master таблиците</p>`, null, body, 'ref');
+  if (anchor) { const el = document.getElementById(anchor); if (el) { const det = el.closest('details'); if (det) det.open = true; el.scrollIntoView(); } }
+}
+
+/* ---------- маршрути ---------- */
+function route() {
+  if (!D) return;
+  const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  let m;
+  if ((m = /^s-(SYN\d+)$/.exec(h)) && synById(m[1])) return modsScreen(synById(m[1]));
+  if ((m = /^c-(SYN\d+)$/.exec(h)) && synById(m[1])) return card(synById(m[1]));
+  if ((m = /^d-([A-Z]\d+)$/.exec(h))) return drugDetail(m[1], false);
+  if ((m = /^r-([A-Z]\d+)$/.exec(h))) return drugDetail(m[1], true);
+  if (h === 'drugs') return drugs('');
+  if (h === 'ref' || /^(ref-|op-)/.test(h)) return reference(h === 'ref' ? null : h);
+  home();
+  if (/^g\d+$/.test(h)) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+}
+window.addEventListener('hashchange', route);
+fetch(DATA_URL).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => { D = j; route(); })
+  .catch(e => { document.getElementById('boot').textContent = 'Данните (' + DATA_URL + ') не могат да се заредят: ' + e.message + '. Отворете през уеб сървър, не като локален файл.'; });
+
+/* ---------- офлайн режим (service worker) ---------- */
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('message', ev => {
+    if (ev.data && ev.data.type === 'data-updated' && D && ev.data.version !== D.meta.version) {
+      if (document.querySelector('.toast')) return;
+      const t = document.createElement('div');
+      t.className = 'toast'; t.setAttribute('role', 'status');
+      t.innerHTML = 'Има обновени данни. <button type="button">Презареди</button>';
+      t.querySelector('button').onclick = () => location.reload();
+      document.body.appendChild(t);
+    }
+  });
+}
+}
+</script>
+</body>
+</html>
